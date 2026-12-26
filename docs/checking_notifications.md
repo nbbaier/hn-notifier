@@ -73,18 +73,20 @@ Here's a simple example of how you might implement notification checking in Java
 ```javascript
 async function checkNotifications() {
   try {
-    const response = await fetch('https://your-api-url.com/check');
+    const response = await fetch("https://your-api-url.com/check");
     if (!response.ok) {
-      throw new Error('Failed to fetch notifications');
+      throw new Error("Failed to fetch notifications");
     }
     const notifications = await response.json();
-    
-    notifications.forEach(notification => {
-      console.log(`New comments for item ${notification.id}: ${notification.newComments}`);
+
+    notifications.forEach((notification) => {
+      console.log(
+        `New comments for item ${notification.id}: ${notification.newComments}`
+      );
       console.log(`View at: ${notification.url}`);
     });
   } catch (error) {
-    console.error('Error checking notifications:', error);
+    console.error("Error checking notifications:", error);
   }
 }
 

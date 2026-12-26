@@ -28,6 +28,7 @@ Example error response:
 This error occurs when the request is invalid or cannot be served. It's often due to missing or invalid parameters.
 
 Common causes:
+
 - Invalid item ID format
 - Trying to follow an invalid HN item
 
@@ -46,6 +47,7 @@ Suggested action: Check the request parameters and ensure they are valid and pro
 This error occurs when the requested resource is not found.
 
 Common causes:
+
 - Trying to unfollow an item that is not being followed
 
 Example:
@@ -86,15 +88,15 @@ Here's an example of how you might handle errors in JavaScript:
 async function makeApiRequest(endpoint) {
   try {
     const response = await fetch(`https://api.hnnotifier.com${endpoint}`);
-    
+
     if (!response.ok) {
       const errorData = await response.json();
       throw new Error(`API error: ${errorData.message}`);
     }
-    
+
     return await response.json();
   } catch (error) {
-    console.error('Error:', error.message);
+    console.error("Error:", error.message);
     // Handle the error appropriately in your application
   }
 }
