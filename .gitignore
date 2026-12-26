@@ -6,6 +6,9 @@ dist/
 .yarn/
 !.yarn/releases
 .vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.claude/settings.local.json
 !.vscode/launch.json
 !.vscode/*.code-snippets
 .idea/workspace.xml

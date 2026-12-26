@@ -7,11 +7,12 @@ Guidance for AI coding agents working in this repository.
 HN Notifier is a Cloudflare Workers service that lets users "follow" Hacker News items (stories, comments, polls) and track new comments. Followed items are stored in Cloudflare KV, and REST endpoints manage follows and check for updates.
 
 **Tech Stack:**
+
 - Cloudflare Workers (serverless runtime)
 - Hono (web framework)
 - Bun (runtime, bundler, test runner)
 - TypeScript
-- Biome (formatter/linter)
+- Ultracite with Oxlint and Oxfmt
 
 ## Commands
 
@@ -20,8 +21,9 @@ bun install                              # Install dependencies
 bun run dev                              # Dev server → wrangler dev --remote (localhost:8787)
 bun test                                 # Run all tests
 bun test src/utils.test.ts               # Run a single test file
-bunx @biomejs/biome check --write .      # Lint + apply safe fixes
-bunx @biomejs/biome format --write .     # Format
+bun run check                            # Check lint and formatting
+bun run fix                              # Apply lint fixes and format
+bun run typecheck                        # Check TypeScript without emitting files
 bun run deploy                           # Deploy → wrangler deploy --minify
 ```
 
@@ -69,14 +71,13 @@ bun run deploy                           # Deploy → wrangler deploy --minify
 **KV namespace configuration:** KV namespaces are configured in `wrangler.toml` (not committed to the repo):
 
 ```toml
-kv_namespaces = [
-  { binding = "following", id = "...", preview_id = "..." }
-]
+kv_namespaces = [{ binding = "following", id = "...", preview_id = "..." }]
 ```
 
 ## Testing
 
 Tests use Bun's built-in test runner with:
+
 - Module mocking for `@better-fetch/fetch` (HN API calls)
 - A mock KV namespace implementation
 - A mock Hono context with environment bindings
@@ -86,11 +87,11 @@ Coverage spans URL generation/formatting, error handling for varied inputs, HN A
 
 ## Code Style
 
-- **Formatter**: Biome — tab indentation, double quotes, organize-imports enabled, recommended lint rules active
-- **Imports**: Organized automatically by Biome; use explicit imports from files
+- Use the Ultracite core preset in `oxlint.config.ts` and the default Ultracite formatter in `oxfmt.config.ts`.
+- Run `bun run fix` before committing, then verify with `bun run check`, `bun run typecheck`, and `bun test`.
 - **Types**: Strict TypeScript; use the proper types from `src/types.ts`; no implicit `any`
 - **Naming**: camelCase for variables/functions, PascalCase for types/interfaces
-- **Comments**: JSDoc for exported functions; no inline comments unless necessary
+- **Comments**: JSDoc for exported functions; place comments on separate lines
 - **Error handling**: Use the `handleError()` utility for consistent error responses (`{ message: string }`)
 - **Async**: async/await for all external operations (HN API, KV)
 - **Validation**: Zod schemas at the route level
